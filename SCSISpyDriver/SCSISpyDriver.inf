@@ -1,0 +1,43 @@
+[Version]
+Signature="$Windows NT$"
+Class=CDROM
+ClassGuid={4D36E965-E325-11CE-BFC1-08002BE10318}
+Provider=%ProviderName%
+DriverVer=10/30/2025,1.0.0.0
+CatalogFile=SCSISpyDriver.cat
+PnpLockdown=1
+
+[DefaultInstall.NTamd64]
+CopyFiles=SCSISpyDriver_CopyFiles
+AddReg=SCSISpyDriver_AddReg
+
+[DefaultInstall.NTamd64.Services]
+AddService=SCSISpyDriver,,SCSISpyDriver_Service
+
+[SCSISpyDriver_Service]
+DisplayName=%DeviceDesc%
+ServiceType=1
+StartType=0
+ErrorControl=1
+ServiceBinary=%12%\SCSISpyDriver.sys
+
+[SCSISpyDriver_CopyFiles]
+SCSISpyDriver.sys
+
+[SCSISpyDriver_AddReg]
+HKLM, "System\CurrentControlSet\Control\Class\{4D36E965-E325-11CE-BFC1-08002BE10318}", "LowerFilters", 0x00010008, "SCSISpyDriver"
+
+[SourceDisksNames]
+1=%DiskName%,,,
+
+[SourceDisksFiles]
+SCSISpyDriver.sys=1
+
+[DestinationDirs]
+SCSISpyDriver_CopyFiles=12
+
+[Strings]
+ProviderName="MalikSoft"
+MfgName="MalikSoft Corporation"
+DeviceDesc="SCSISpy Driver"
+DiskName="SCSISpy Installation Disk"
