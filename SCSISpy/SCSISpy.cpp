@@ -200,6 +200,7 @@ DWORD WINAPI MyWorkerThread(LPVOID lpParameter) {
                     break;
                 case 0x4A:
                     swprintf_s(pData->detailsString, 128, L"GET EVENT STATUS NOTIFICATION");
+                    break;
                 default:
                     swprintf_s(pData->detailsString, 128, L"Unknown Opcode: 0x%02X", cdbBuffer[0]);
                     break;
