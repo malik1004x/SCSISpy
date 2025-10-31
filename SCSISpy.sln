@@ -1,9 +1,16 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36616.10 d17.14
+VisualStudioVersion = 17.14.36616.10
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SCSISpyDriver", "SCSISpyDriver\SCSISpyDriver.vcxproj", "{CD577B5D-8B85-1786-FE4D-EB3386873A00}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SCSISpy", "SCSISpy\SCSISpy.vcxproj", "{4399F7DE-D2DF-4C54-9010-48A20CC7AC90}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "include", "include", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+	ProjectSection(SolutionItems) = preProject
+		include\iocode.h = include\iocode.h
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -25,6 +32,14 @@ Global
 		{CD577B5D-8B85-1786-FE4D-EB3386873A00}.Release|x64.ActiveCfg = Release|x64
 		{CD577B5D-8B85-1786-FE4D-EB3386873A00}.Release|x64.Build.0 = Release|x64
 		{CD577B5D-8B85-1786-FE4D-EB3386873A00}.Release|x64.Deploy.0 = Release|x64
+		{4399F7DE-D2DF-4C54-9010-48A20CC7AC90}.Debug|ARM64.ActiveCfg = Debug|x64
+		{4399F7DE-D2DF-4C54-9010-48A20CC7AC90}.Debug|ARM64.Build.0 = Debug|x64
+		{4399F7DE-D2DF-4C54-9010-48A20CC7AC90}.Debug|x64.ActiveCfg = Debug|x64
+		{4399F7DE-D2DF-4C54-9010-48A20CC7AC90}.Debug|x64.Build.0 = Debug|x64
+		{4399F7DE-D2DF-4C54-9010-48A20CC7AC90}.Release|ARM64.ActiveCfg = Release|x64
+		{4399F7DE-D2DF-4C54-9010-48A20CC7AC90}.Release|ARM64.Build.0 = Release|x64
+		{4399F7DE-D2DF-4C54-9010-48A20CC7AC90}.Release|x64.ActiveCfg = Release|x64
+		{4399F7DE-D2DF-4C54-9010-48A20CC7AC90}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
