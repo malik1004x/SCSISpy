@@ -18,6 +18,39 @@ typedef struct _CDB_DATA {
     wchar_t detailsString[128];
 } CDB_DATA, * PCDB_DATA;
 
+typedef struct _SCSI_OPCODE {
+    UCHAR code;
+    WCHAR desc[128];
+} SCSI_OPCODE;
+
+SCSI_OPCODE opcodes[] = {
+{0x00, L"TEST UNIT READY"},
+{0x03, L"REQUEST SENSE"},
+{0x12, L"INQUIRY"},
+{0x1A, L"MODE SENSE (6)"},
+{0x1B, L"START STOP UNIT / LOAD UNLOAD"},
+{0x1E, L"PREVENT ALLOW MEDIUM REMOVAL"},
+{0x23, L"READ FORMAT CAPACITIES"},
+{0x25, L"READ CAPACITY (10)"},
+{0x28, L"READ (10)"},
+{0x2A, L"WRITE (10)"},
+{0x2B, L"SEEK (10)"},
+{0x35, L"SYNCHRONIZE CACHE (10)"},
+{0x3B, L"WRITE BUFFER"},
+{0x3C, L"READ BUFFER"},
+{0x42, L"READ SUB-CHANNEL"},
+{0x43, L"READ TOC / PMA / ATIP"},
+{0x46, L"GET CONFIGURATION"},
+{0x51, L"READ DISC INFORMATION"},
+{0x52, L"READ TRACK INFORMATION"},
+{0x5A, L"MODE SENSE (10)"},
+{0x5C, L"READ BUFFER CAPACITY"},
+{0xA8, L"READ (12)"},
+{0xAD, L"READ DVD STRUCTURE"},
+{0xB6, L"READ (CD)"},
+{0xBE, L"READ CD MSF"}
+};
+
 
 // Global Variables:
 HINSTANCE hInst;                                // current instance
@@ -126,25 +159,21 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
    return TRUE;
 }
 
-// A helper function to add columns
 void InitListViewColumns(HWND hWndListView) {
     LVCOLUMN lvc;
     lvc.mask = LVCF_FMT | LVCF_WIDTH | LVCF_TEXT | LVCF_SUBITEM;
 
-    // Column 1: Timestamp
     lvc.iSubItem = 0;
     lvc.pszText = (LPWSTR)L"Timestamp";
     lvc.cx = 150;
     lvc.fmt = LVCFMT_LEFT;
     ListView_InsertColumn(hWndListView, 0, &lvc);
 
-    // Column 2: CDB
     lvc.iSubItem = 1;
     lvc.pszText = (LPWSTR)L"Command (CDB)";
     lvc.cx = 250;
     ListView_InsertColumn(hWndListView, 1, &lvc);
 
-    // Column 3: Details
     lvc.iSubItem = 2;
     lvc.pszText = (LPWSTR)L"Details";
     lvc.cx = 300;
@@ -155,6 +184,10 @@ DWORD WINAPI MyWorkerThread(LPVOID lpParameter) {
     HWND hMainWnd = (HWND)lpParameter;
     HANDLE hDevice = CreateFileW(L"\\\\.\\SCSISpy", GENERIC_READ | GENERIC_WRITE,
         0, NULL, OPEN_EXISTING, 0, NULL);
+
+    if (hDevice == INVALID_HANDLE_VALUE) {
+        if(MessageBoxA(hMainWnd, "ale zainstaluj moze driver najpierw xd", "debil moment", MB_OK | MB_ICONERROR)) exit(1);
+    }
 
     while (TRUE) {
         if (enabled) {
@@ -191,20 +224,19 @@ DWORD WINAPI MyWorkerThread(LPVOID lpParameter) {
                         tempPtr += written;
                     }
                 }
-                switch (cdbBuffer[0]) {
-                case 0x28:
-                    swprintf_s(pData->detailsString, 128, L"READ (10)");
-                    break;
-                case 0x00:
-                    swprintf_s(pData->detailsString, 128, L"TEST UNIT READY");
-                    break;
-                case 0x4A:
-                    swprintf_s(pData->detailsString, 128, L"GET EVENT STATUS NOTIFICATION");
-                    break;
-                default:
-                    swprintf_s(pData->detailsString, 128, L"Unknown Opcode: 0x%02X", cdbBuffer[0]);
-                    break;
+
+                BOOL found = FALSE;
+
+                for (int i = 0; i < sizeof(opcodes) / sizeof(*opcodes); i++) {
+                    if (opcodes[i].code == cdbBuffer[0]) {
+                        swprintf_s(pData->detailsString, 128, opcodes[i].desc);
+                        found = TRUE;
+                    }
                 }
+
+                if(!found) swprintf_s(pData->detailsString, 128, L"jakis dziwny kod: 0x%02X", cdbBuffer[0]);
+
+
 
                 PostMessageW(hMainWnd, WM_APP_CDB_RECEIVED, 0, (LPARAM)pData);
             }
